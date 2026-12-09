@@ -1,3 +1,4 @@
+-- LAB 1 =============================================================================================================
 SHOW DATABASES;
 
 CREATE DATABASE BankingDB;
@@ -13,6 +14,8 @@ AccountCreationDate DATE
 );
 
 DESC Customers;
+
+-- LAB 2==============================================================================================================
 
 CREATE TABLE Accounts(
 AccountID INT,
@@ -58,7 +61,7 @@ MODIFY Phone VARCHAR(20);
 DROP TABLE AccountBranches;
 
 ALTER TABLE Customers
-ADD PRIMARY KEY (CustomerID);
+ADD PRIMARY KEY (Customer_ID);
 
 ALTER TABLE Accounts
 ADD CustomerID INT;
@@ -66,12 +69,51 @@ ADD CustomerID INT;
 ALTER TABLE Accounts
 ADD CONSTRAINT FK_Accounts_Customers
 FOREIGN KEY (CustomerID)
-REFERENCES Customers(CustomerID);
+REFERENCES Customers(Customer_ID);
 
 ALTER TABLE Customers
-MODIFY FirstName VARCHAR(50) NOT NULL;
+MODIFY First_Name VARCHAR(50) NOT NULL;
 
 ALTER TABLE Customers
 ADD CONSTRAINT uq_Email UNIQUE (Email);
+
+-- LAB 3 ============================================================================================================================
+
+INSERT INTO Customers
+(Customer_ID, First_Name, Last_Name, Email, Phone, DateOfBirth)
+VALUES
+(101,'Rahul','Sharma','rahul@gmail.com','9876543210','1998-04-15');
+
+INSERT INTO Accounts
+(AccountID,CustomerID, AccountType, Balance)
+VALUES
+(201,101,"Savings",25000);
+
+SET SQL_SAFE_UPDATES=0;
+
+UPDATE Customers
+SET Phone ="9999999999"
+WHERE Customer_ID=101;
+
+SELECT * FROM Customers
+WHERE Customer_ID=101;
+
+UPDATE Customers
+SET Email="rahul.sharma@gmail.com"
+WHERE Customer_ID=101;
+
+SELECT * FROM Customers
+WHERE Customer_ID=101;
+
+DELETE FROM Transactions 
+WHERE TransactionID=302;
+
+SELECT * FROM Transactions;
+
+DELETE FROM Accounts
+WHERE AccountID=202;
+
+SELECT * FROM Accounts;
+
 
 
