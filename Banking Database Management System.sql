@@ -77,6 +77,36 @@ MODIFY First_Name VARCHAR(50) NOT NULL;
 ALTER TABLE Customers
 ADD CONSTRAINT uq_Email UNIQUE (Email);
 
+ALTER TABLE Accounts
+ADD BranchID INT;
+
+ALTER TABLE Branches
+ADD PRIMARY KEY (BranchID);
+
+ALTER TABLE Accounts
+ADD CONSTRAINT FK_Accounts_Branches
+FOREIGN KEY (BranchID)
+REFERENCES Branches(BranchID);
+
+ALTER TABLE Transactions 
+ADD AccountID INT PRIMARY KEY;
+
+ALTER TABLE Accounts
+ADD PRIMARY KEY (AccountID);
+
+ALTER TABLE Transactions
+ADD CONSTRAINT FK_Transactions_Accounts
+FOREIGN KEY (AccountID)
+REFERENCES Accounts(AccountID);
+
+ALTER TABLE Loans
+ADD CustomerID INT;
+
+ALTER TABLE Loans
+ADD CONSTRAINT FK_Loans_Customers
+FOREIGN KEY (CustomerID)
+REFERENCES Customers(Customer_ID);
+
 -- LAB 3 ============================================================================================================================
 
 INSERT INTO Customers
